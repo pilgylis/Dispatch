@@ -23,7 +23,7 @@ var worker = builder.AddProject<Projects.Dispatch_Worker>("worker")
     .WaitFor(postgres)
     .WaitFor(rabbitmq);
 
-builder.AddNpmApp("frontend", "../../Dispatch.Frontend")
+builder.AddJavaScriptApp("frontend", "../../Dispatch.Frontend", "start")
     .WithReference(api)
     .WithHttpEndpoint(port: 4200, env: "PORT")
     .WithExternalHttpEndpoints();
