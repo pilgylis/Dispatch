@@ -1,0 +1,109 @@
+<mat-tab-group aria-label="Job status tabs">
+  <mat-tab label="Running">
+    @if (isLoading()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <table mat-table [dataSource]="runningJobs()" class="mat-elevation-z8">
+      <ng-container matColumnDef="jobKey">
+        <th mat-header-cell *matHeaderCellDef>Job</th>
+        <td mat-cell *matCellDef="let job">{{ job.jobKey }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggeredBy">
+        <th mat-header-cell *matHeaderCellDef>Triggered by</th>
+        <td mat-cell *matCellDef="let job">{{ job.triggeredBy }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggerSource">
+        <th mat-header-cell *matHeaderCellDef>Source</th>
+        <td mat-cell *matCellDef="let job">
+          @if (job.triggerSource) {
+            <mat-chip>{{ job.triggerSource }}</mat-chip>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="startedAt">
+        <th mat-header-cell *matHeaderCellDef>Started</th>
+        <td mat-cell *matCellDef="let job">{{ job.startedAt | date:'mediumTime' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="elapsed">
+        <th mat-header-cell *matHeaderCellDef>Elapsed</th>
+        <td mat-cell *matCellDef="let job">{{ now() && getElapsed(job.startedAt) }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="['jobKey', 'triggeredBy', 'triggerSource', 'startedAt', 'elapsed']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['jobKey', 'triggeredBy', 'triggerSource', 'startedAt', 'elapsed']"></tr>
+    </table>
+  </mat-tab>
+  <mat-tab label="Completed">
+    @if (isLoading()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <table mat-table [dataSource]="completedJobs()" class="mat-elevation-z8">
+      <ng-container matColumnDef="jobKey">
+        <th mat-header-cell *matHeaderCellDef>Job</th>
+        <td mat-cell *matCellDef="let job">{{ job.jobKey }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggeredBy">
+        <th mat-header-cell *matHeaderCellDef>Triggered by</th>
+        <td mat-cell *matCellDef="let job">{{ job.triggeredBy }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggerSource">
+        <th mat-header-cell *matHeaderCellDef>Source</th>
+        <td mat-cell *matCellDef="let job">
+          @if (job.triggerSource) {
+            <mat-chip>{{ job.triggerSource }}</mat-chip>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="startedAt">
+        <th mat-header-cell *matHeaderCellDef>Started</th>
+        <td mat-cell *matCellDef="let job">{{ job.startedAt | date:'mediumTime' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="completedAt">
+        <th mat-header-cell *matHeaderCellDef>Completed</th>
+        <td mat-cell *matCellDef="let job">{{ job.completedAt | date:'mediumTime' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="duration">
+        <th mat-header-cell *matHeaderCellDef>Duration</th>
+        <td mat-cell *matCellDef="let job">{{ getDuration(job.startedAt, job.completedAt) }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="['jobKey', 'triggeredBy', 'triggerSource', 'startedAt', 'completedAt', 'duration']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['jobKey', 'triggeredBy', 'triggerSource', 'startedAt', 'completedAt', 'duration']"></tr>
+    </table>
+  </mat-tab>
+  <mat-tab label="Failed">
+    @if (isLoading()) {
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <table mat-table [dataSource]="failedJobs()" class="mat-elevation-z8">
+      <ng-container matColumnDef="jobKey">
+        <th mat-header-cell *matHeaderCellDef>Job</th>
+        <td mat-cell *matCellDef="let job">{{ job.jobKey }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggeredBy">
+        <th mat-header-cell *matHeaderCellDef>Triggered by</th>
+        <td mat-cell *matCellDef="let job">{{ job.triggeredBy }}</td>
+      </ng-container>
+      <ng-container matColumnDef="triggerSource">
+        <th mat-header-cell *matHeaderCellDef>Source</th>
+        <td mat-cell *matCellDef="let job">
+          @if (job.triggerSource) {
+            <mat-chip>{{ job.triggerSource }}</mat-chip>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="completedAt">
+        <th mat-header-cell *matHeaderCellDef>Failed At</th>
+        <td mat-cell *matCellDef="let job">{{ job.completedAt | date:'mediumTime' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="indicator">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let job">
+          <button mat-icon-button color="warn" aria-label="View error details" (click)="openErrorDialog(job)">
+            <mat-icon>error</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="['jobKey', 'triggeredBy', 'triggerSource', 'completedAt', 'indicator']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['jobKey', 'triggeredBy', 'triggerSource', 'completedAt', 'indicator']"></tr>
+    </table>
+  </mat-tab>
+</mat-tab-group>

@@ -1,0 +1,52 @@
+<div class="schedule-builder">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Repeat type</mat-label>
+    <mat-select [value]="presetType()" (selectionChange)="presetType.set($event.value)">
+      <mat-option value="every-n-minutes">Every N minutes</mat-option>
+      <mat-option value="every-n-hours">Every N hours</mat-option>
+      <mat-option value="every-n-days">Every N days</mat-option>
+      <mat-option value="daily-at-time">Daily at time</mat-option>
+      <mat-option value="weekly-on-days">Weekly on days</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  @if (presetType() === 'every-n-minutes' || presetType() === 'every-n-hours' || presetType() === 'every-n-days') {
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>
+        @if (presetType() === 'every-n-minutes') { Interval (minutes) }
+        @else if (presetType() === 'every-n-hours') { Interval (hours) }
+        @else { Interval (days) }
+      </mat-label>
+      <input matInput type="number" min="1" [value]="n()" (change)="onNChange($any($event.target).value)" />
+    </mat-form-field>
+  }
+
+  @if (presetType() === 'daily-at-time' || presetType() === 'weekly-on-days') {
+    <div class="time-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Hour (0–23)</mat-label>
+        <input matInput type="number" min="0" max="23" [value]="hour()" (change)="onHourChange($any($event.target).value)" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Minute (0–59)</mat-label>
+        <input matInput type="number" min="0" max="59" [value]="minute()" (change)="onMinuteChange($any($event.target).value)" />
+      </mat-form-field>
+    </div>
+  }
+
+  @if (presetType() === 'weekly-on-days') {
+    <div class="day-selector">
+      <span class="day-selector-label">Days:</span>
+      @for (day of dayOptions; track day.value) {
+        <button type="button"
+                class="day-btn"
+                [class.selected]="isDaySelected(day.value)"
+                (click)="toggleDay(day.value)">
+          {{ day.label }}
+        </button>
+      }
+    </div>
+  }
+
+  <div class="summary">{{ summary() }}</div>
+</div>

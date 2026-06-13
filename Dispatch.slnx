@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dispatch.Api/Dispatch.Api.csproj" />
+    <Project Path="src/Dispatch.AppHost/Dispatch.AppHost.csproj" />
+    <Project Path="src/Dispatch.BackgroundJobBase/Dispatch.BackgroundJobBase.csproj" />
+    <Project Path="src/Dispatch.Core/Dispatch.Core.csproj" />
+    <Project Path="src/Dispatch.EntityFramework/Dispatch.EntityFramework.csproj" />
+    <Project Path="src/Dispatch.Jobs/Dispatch.Jobs.csproj" />
+    <Project Path="src/Dispatch.Quartz/Dispatch.Quartz.csproj" />
+    <Project Path="src/Dispatch.RabbitMq/Dispatch.RabbitMq.csproj" />
+    <Project Path="src/Dispatch.Scheduler/Dispatch.Scheduler.csproj" />
+    <Project Path="src/Dispatch.Worker/Dispatch.Worker.csproj" />
+  </Folder>
+</Solution>

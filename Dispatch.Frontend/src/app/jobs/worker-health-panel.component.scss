@@ -1,0 +1,58 @@
+.worker-health-panel {
+  .panel-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .worker-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .worker-card {
+    min-width: 280px;
+    flex: 1 1 280px;
+  }
+
+  @media (max-width: 959px) {
+    .worker-cards {
+      flex-direction: column;
+    }
+    .worker-card {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+
+    &.healthy {
+      color: #388e3c;
+    }
+    &.stale {
+      color: #d32f2f;
+    }
+  }
+
+  .worker-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 0.875rem;
+
+    dt { color: rgba(0, 0, 0, 0.6); }
+    dd { margin: 0; }
+  }
+
+  .no-workers {
+    color: rgba(0, 0, 0, 0.54);
+    font-style: italic;
+  }
+}

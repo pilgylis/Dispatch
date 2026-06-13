@@ -1,0 +1,39 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 320px;
+  padding-top: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.mode-section {
+  mat-button-toggle-group {
+    width: 100%;
+
+    mat-button-toggle {
+      flex: 1;
+    }
+  }
+}
+
+.mode-hint {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .dialog-form {
+    min-width: unset;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  mat-dialog-content {
+    overflow-x: hidden;
+  }
+}

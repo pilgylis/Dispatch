@@ -1,0 +1,53 @@
+.schedule-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.time-row {
+  display: flex;
+  gap: 12px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.day-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-selector-label {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.day-btn {
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+
+  &.selected {
+    background: var(--mdc-filled-button-container-color, #3f51b5);
+    color: white;
+    border-color: transparent;
+  }
+}
+
+.summary {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  font-style: italic;
+  min-height: 20px;
+}

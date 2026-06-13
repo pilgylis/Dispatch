@@ -1,0 +1,33 @@
+<section class="worker-health-panel">
+  <h2 class="panel-title">Worker Health</h2>
+  <div class="worker-cards">
+    @for (worker of workers(); track worker.workerId) {
+      <mat-card class="worker-card">
+        <mat-card-header>
+          <mat-card-title>{{ worker.workerId }}</mat-card-title>
+          <mat-card-subtitle>
+            <span class="status-indicator" [ngClass]="isStale(worker.timestamp) ? 'stale' : 'healthy'">
+              <mat-icon aria-hidden="true">circle</mat-icon>
+              {{ isStale(worker.timestamp) ? 'Stale' : 'Healthy' }}
+            </span>
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <dl class="worker-details">
+            <dt>Service type</dt>
+            <dd>{{ (worker.serviceType ?? 'unknown') | titlecase }}</dd>
+            <dt>Last heartbeat</dt>
+            <dd>{{ worker.timestamp | date:'medium' }}</dd>
+            <dt>Last execution</dt>
+            <dd>{{ worker.lastExecution ? (worker.lastExecution | date:'medium') : '—' }}</dd>
+            <dt>Last message received</dt>
+            <dd>{{ worker.lastMessageReceived ? (worker.lastMessageReceived | date:'medium') : '—' }}</dd>
+          </dl>
+        </mat-card-content>
+      </mat-card>
+    }
+    @if (workers().length === 0) {
+      <p class="no-workers">No worker processes connected.</p>
+    }
+  </div>
+</section>

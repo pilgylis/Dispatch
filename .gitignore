@@ -1,0 +1,27 @@
+Experiments
+Output
+**/*.user
+**/*.7z
+*.suo
+**/.vs
+**/bin
+**/obj
+**/node_modules/**
+# SonarQube sonar-scanner temp directory
+.scannerwork
+
+**/Coverage.xml
+**/Coverage/**
+
+**/log-*.txt
+
+**/package-lock.json
+
+**/Logs/*
+Release
+**/.sonarqube
+**/.idea
+
+__azurite_db_*.*
+backend/.mono/*
+*.lscache

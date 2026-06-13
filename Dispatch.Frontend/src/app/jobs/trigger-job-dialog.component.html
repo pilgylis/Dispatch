@@ -1,0 +1,82 @@
+<h2 mat-dialog-title>Trigger Job</h2>
+
+<mat-dialog-content>
+  <div class="dialog-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Job type</mat-label>
+      <mat-select [value]="selectedJobKey()" (selectionChange)="onJobSelect($event.value)">
+        @for (jobType of jobTypes(); track jobType.name) {
+          <mat-option [value]="jobType.name">{{ jobType.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (schemaProperties().length > 0) {
+      <div class="args-section">
+        <form [formGroup]="argsFormGroup()!">
+          @for (prop of schemaProperties(); track prop.key) {
+            @if (prop.type === 'boolean') {
+              <div class="checkbox-field">
+                <mat-checkbox [formControlName]="prop.key">
+                  {{ prop.key }}{{ prop.required ? ' *' : '' }}
+                </mat-checkbox>
+              </div>
+            } @else {
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ prop.key }}{{ prop.required ? ' *' : '' }}</mat-label>
+                <input matInput
+                       [type]="prop.type === 'integer' || prop.type === 'number' ? 'number' : 'text'"
+                       [formControlName]="prop.key" />
+                @if (argsFormGroup()!.get(prop.key)?.invalid && argsFormGroup()!.get(prop.key)?.touched) {
+                  <mat-error>{{ prop.key }} is required</mat-error>
+                }
+              </mat-form-field>
+            }
+          }
+        </form>
+      </div>
+    }
+
+    @if (schemaFallback()) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Args (JSON)</mat-label>
+        <textarea matInput [formControl]="$any(argsFormGroup()!.controls['argsJson'])" rows="4"></textarea>
+      </mat-form-field>
+    }
+
+    <div class="mode-section">
+      <mat-button-toggle-group [value]="mode()" (change)="mode.set($event.value)" class="full-width">
+        <mat-button-toggle value="immediate">Immediate</mat-button-toggle>
+        <mat-button-toggle value="scheduled">Scheduled</mat-button-toggle>
+        <mat-button-toggle value="recurring">Recurring</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    @if (mode() === 'scheduled') {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Scheduled date and time</mat-label>
+        <input matInput type="datetime-local"
+               [value]="scheduledAt()"
+               (change)="scheduledAt.set($any($event.target).value)" />
+      </mat-form-field>
+    }
+
+    @if (mode() === 'recurring') {
+      <app-schedule-builder (presetChange)="onPresetChange($event)" />
+    }
+
+    @if (mode() === 'immediate') {
+      <p class="mode-hint">The job will start immediately on the next available worker.</p>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary"
+          [disabled]="!selectedJobKey() || isSubmitting() || (argsFormGroup() !== null && argsFormGroup()!.invalid)"
+          (click)="submit()">
+    @if (mode() === 'immediate') { Trigger }
+    @else { Schedule }
+  </button>
+</mat-dialog-actions>

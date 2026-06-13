@@ -1,0 +1,12 @@
+<div class="jobs-dashboard">
+  <app-worker-health-panel [workers]="workers()" />
+  <div class="dashboard-header">
+    <button mat-raised-button color="primary" (click)="openTriggerDialog()">
+      <mat-icon>play_circle</mat-icon>
+      Trigger Job
+    </button>
+  </div>
+  <div class="job-list-area">
+    <app-job-list />
+  </div>
+</div>

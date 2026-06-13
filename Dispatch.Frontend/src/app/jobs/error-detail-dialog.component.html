@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>Error: {{ data.jobKey }}</h2>
+<mat-dialog-content>
+  <p class="error-message">{{ data.errorMessage }}</p>
+  <pre class="error-details">{{ data.errorDetails ?? 'No stack trace available.' }}</pre>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>
