@@ -60,15 +60,16 @@ public class RabbitMqJobQueue : IJobQueue, IJobSubscriber, IDisposable
         _logger.LogDebug("Published job {JobId} to queue {Queue}", job.Id, queueName);
     }
 
-    public IDisposable Subscribe(string queueName, Func<string, Task> handler)
-    {
-        var conn = GetConnectionAsync().GetAwaiter().GetResult();
-        var channel = conn.CreateChannelAsync().GetAwaiter().GetResult();
+    public IDisposable Subscribe(string queueName, Func<string, Task> handler) =>
+        SubscribeAsync(queueName, handler).GetAwaiter().GetResult();
 
-        channel.QueueDeclareAsync(queueName, durable: true, exclusive: false, autoDelete: false)
-            .GetAwaiter().GetResult();
-        channel.BasicQosAsync(prefetchSize: 0, prefetchCount: 1, global: false)
-            .GetAwaiter().GetResult();
+    private async Task<IDisposable> SubscribeAsync(string queueName, Func<string, Task> handler)
+    {
+        var conn = await GetConnectionAsync();
+        var channel = await conn.CreateChannelAsync();
+
+        await channel.QueueDeclareAsync(queueName, durable: true, exclusive: false, autoDelete: false);
+        await channel.BasicQosAsync(prefetchSize: 0, prefetchCount: 1, global: false);
 
         var consumer = new AsyncEventingBasicConsumer(channel);
         consumer.ReceivedAsync += async (_, ea) =>
@@ -86,8 +87,7 @@ public class RabbitMqJobQueue : IJobQueue, IJobSubscriber, IDisposable
             }
         };
 
-        var consumerTag = channel.BasicConsumeAsync(queue: queueName, autoAck: false, consumer: consumer)
-            .GetAwaiter().GetResult();
+        var consumerTag = await channel.BasicConsumeAsync(queue: queueName, autoAck: false, consumer: consumer);
 
         _logger.LogInformation("Subscribed to queue {Queue} with tag {Tag}", queueName, consumerTag);
         return new ChannelSubscription(channel, consumerTag, _logger);

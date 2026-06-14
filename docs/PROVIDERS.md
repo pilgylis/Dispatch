@@ -137,33 +137,38 @@ public class YourJobRepository(IYourDbClient db) : IJobRepository
 
 ### Registration extension
 
+Persistence providers extend `IDispatchPersistenceBuilder` (from `Dispatch.Core.Builders`), not `IServiceCollection` directly. This lets them compose naturally inside `AddDispatchCore(cfg => ...)`.
+
 ```csharp
+// Dispatch.YourProvider/Extensions/ServiceCollectionExtensions.cs
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddYourDispatchProvider(
-        this IServiceCollection services,
+    public static IDispatchPersistenceBuilder UseYourProvider(
+        this IDispatchPersistenceBuilder builder,
         string connectionString)
     {
         // register your db client / context
-        services.AddSingleton<IYourDbClient>(_ => new YourDbClient(connectionString));
+        builder.Services.AddSingleton<IYourDbClient>(_ => new YourDbClient(connectionString));
 
-        services.AddScoped<IJobRepository, YourJobRepository>();
-        services.AddScoped<IWorkerHealthRepository, YourWorkerHealthRepository>();
-        return services;
+        builder.Services.AddScoped<IJobRepository, YourJobRepository>();
+        builder.Services.AddScoped<IWorkerHealthRepository, YourWorkerHealthRepository>();
+        return builder;
     }
 }
 ```
 
 ### Wiring it up
 
-In `Dispatch.Api`, `Dispatch.Scheduler`, and `Dispatch.Worker`, replace the existing `AddDispatchEF(...)` call with your extension method:
+In `Dispatch.Api`, `Dispatch.Scheduler`, and `Dispatch.Worker`, replace the existing `.UseNpgsql(...)` call inside `AddDispatchCore`:
 
 ```csharp
 // Before
-services.AddDispatchEF(connectionString);
+services.AddDispatchCore(cfg =>
+    cfg.AddPersistence().UseNpgsql(connectionString));
 
 // After
-services.AddYourDispatchProvider(connectionString);
+services.AddDispatchCore(cfg =>
+    cfg.AddPersistence().UseYourProvider(connectionString));
 ```
 
 All three processes share the same persistence interface — swap it in all three.
@@ -271,35 +276,39 @@ public class YourBrokerQueue : IJobQueue, IJobSubscriber, IDisposable
 
 ### Registration extension
 
+Broker providers extend `IDispatchMessagingBuilder` (from `Dispatch.Core.Builders`).
+
 ```csharp
+// Dispatch.YourBroker/Extensions/ServiceCollectionExtensions.cs
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddYourBrokerQueue(
-        this IServiceCollection services,
-        Action<YourBrokerOptions>? configure = null)
+    public static IDispatchMessagingBuilder UseYourBroker(
+        this IDispatchMessagingBuilder builder,
+        string connectionString)
     {
-        if (configure != null)
-            services.Configure(configure);
+        builder.Services.Configure<YourBrokerOptions>(o => o.ConnectionString = connectionString);
 
         // Single instance shared between publisher and subscriber
-        services.AddSingleton<YourBrokerQueue>();
-        services.AddSingleton<IJobQueue>(sp => sp.GetRequiredService<YourBrokerQueue>());
-        services.AddSingleton<IJobSubscriber>(sp => sp.GetRequiredService<YourBrokerQueue>());
-        return services;
+        builder.Services.AddSingleton<YourBrokerQueue>();
+        builder.Services.AddSingleton<IJobQueue>(sp => sp.GetRequiredService<YourBrokerQueue>());
+        builder.Services.AddSingleton<IJobSubscriber>(sp => sp.GetRequiredService<YourBrokerQueue>());
+        return builder;
     }
 }
 ```
 
 ### Wiring it up
 
-Replace `AddRabbitMqJobQueue(...)` in `Dispatch.Api`, `Dispatch.Scheduler`, and `Dispatch.Worker`:
+Replace `.UseRabbitMq(...)` inside `AddDispatchCore` in `Dispatch.Api`, `Dispatch.Scheduler`, and `Dispatch.Worker`:
 
 ```csharp
 // Before
-services.AddRabbitMqJobQueue(opt => opt.ConnectionString = connectionString);
+services.AddDispatchCore(cfg =>
+    cfg.AddMessaging().UseRabbitMq(connectionString));
 
 // After
-services.AddYourBrokerQueue(opt => opt.ConnectionString = connectionString);
+services.AddDispatchCore(cfg =>
+    cfg.AddMessaging().UseYourBroker(connectionString));
 ```
 
 The `Api` process only publishes (`IJobQueue`). The `Worker` and `Scheduler` processes subscribe (`IJobSubscriber`) and may also publish (when the scheduler enqueues child executions). Register in all three.
@@ -416,7 +425,10 @@ public class YourJobScheduler(
 
 ### Registration extension
 
+The scheduler registers directly on `IServiceCollection` — unlike persistence and messaging it has no builder wrapper, since only `Dispatch.Scheduler` consumes it.
+
 ```csharp
+// Dispatch.YourScheduler/Extensions/ServiceCollectionExtensions.cs
 public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddYourJobScheduler(this IServiceCollection services)
@@ -430,7 +442,7 @@ public static class ServiceCollectionExtensions
 
 ### Wiring it up
 
-The scheduler interface is only used in `Dispatch.Scheduler`. Replace the Quartz registration there:
+The scheduler interface is only used in `Dispatch.Scheduler`. Replace the existing call there:
 
 ```csharp
 // Before
@@ -448,10 +460,12 @@ All three areas are independent. Any combination is valid:
 
 ```csharp
 // Example: keep PostgreSQL, swap to Azure Service Bus, swap to Hangfire
-services.AddDispatchEF(pgConnectionString);
-services.AddAzureServiceBusQueue(opt => opt.ConnectionString = sbConnectionString);
+services.AddDispatchCore(cfg =>
+{
+    cfg.AddPersistence().UseNpgsql(pgConnectionString);
+    cfg.AddMessaging().UseAzureServiceBus(sbConnectionString);
+});
 services.AddHangfireJobScheduler();
-services.AddDispatchCore();
 ```
 
 The only constraint is that every host that touches a given interface must register the same provider. `IJobRepository` and the message broker are used by all three hosts (Api, Worker, Scheduler). `IJobScheduler` is only used by `Dispatch.Scheduler`.

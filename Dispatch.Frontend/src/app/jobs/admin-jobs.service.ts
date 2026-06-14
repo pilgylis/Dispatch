@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, OnDestroy, inject } from '@angular/core';
-import { BehaviorSubject, Subject, forkJoin, firstValueFrom, interval } from 'rxjs';
-import { catchError, of, startWith, switchMap, takeUntil } from 'rxjs/operators';
+import { BehaviorSubject, Subject, forkJoin, firstValueFrom, interval, of } from 'rxjs';
+import { catchError, startWith, switchMap, takeUntil } from 'rxjs/operators';
 import { JobExecutionDto, JobTypeDto, WorkerHealthEvent } from './admin-jobs.models';
 
 @Injectable()

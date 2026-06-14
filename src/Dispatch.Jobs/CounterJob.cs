@@ -11,9 +11,9 @@ public record CounterArgs
 }
 
 [Job("counter-job")]
-public class CounterJob(ILogger<CounterJob> logger) : Job<CounterArgs>
+public class CounterJob(ILogger<CounterJob> logger) : IJob<CounterArgs>
 {
-    protected override async Task ExecuteAsync(CounterArgs args, CancellationToken ct)
+    public async Task ExecuteAsync(CounterArgs args, CancellationToken ct)
     {
         logger.LogInformation("CounterJob: counting to {Count}", args.Count);
         for (var i = 1; i <= args.Count; i++)

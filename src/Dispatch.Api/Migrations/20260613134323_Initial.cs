@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Dispatch.EntityFramework.Migrations
+namespace Dispatch.Api.Migrations
 {
     /// <inheritdoc />
     public partial class Initial : Migration

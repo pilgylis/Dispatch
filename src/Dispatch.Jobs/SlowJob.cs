@@ -11,9 +11,9 @@ public record SlowJobArgs
 }
 
 [Job("slow-job")]
-public class SlowJob(ILogger<SlowJob> logger) : Job<SlowJobArgs>
+public class SlowJob(ILogger<SlowJob> logger) : IJob<SlowJobArgs>
 {
-    protected override async Task ExecuteAsync(SlowJobArgs args, CancellationToken ct)
+    public async Task ExecuteAsync(SlowJobArgs args, CancellationToken ct)
     {
         logger.LogInformation("SlowJob: sleeping for {Seconds}s", args.DelaySeconds);
         await Task.Delay(TimeSpan.FromSeconds(args.DelaySeconds), ct);

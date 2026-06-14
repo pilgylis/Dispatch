@@ -2,15 +2,15 @@ using Dispatch.Core.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 using Quartz;
 
-namespace Dispatch.Quartz.Extensions;
+namespace Dispatch.QuartzProvider.Extensions;
 
 public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddQuartzJobScheduler(this IServiceCollection services)
     {
-        services.AddSingleton<IQuartzJobHelper, QuartzJobHelper>();
+        services.AddScoped<IQuartzJobHelper, QuartzJobHelper>();
         services.AddScoped<ScheduleExecutionJob>();
-        services.AddSingleton<IJobScheduler, QuartzJobScheduler>();
+        services.AddScoped<IJobScheduler, QuartzJobScheduler>();
 
         services.AddQuartz(q =>
         {

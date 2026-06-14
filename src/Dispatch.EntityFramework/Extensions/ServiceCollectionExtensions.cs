@@ -1,4 +1,5 @@
 using Dispatch.Core.Abstractions;
+using Dispatch.Core.Builders;
 using Dispatch.EntityFramework.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,11 +8,11 @@ namespace Dispatch.EntityFramework.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddDispatchEF(this IServiceCollection services, string connectionString)
+    public static IDispatchPersistenceBuilder UseEntityFramework(this IDispatchPersistenceBuilder builder, Action<DbContextOptionsBuilder> configure)
     {
-        services.AddDbContext<DispatchDbContext>(opt => opt.UseNpgsql(connectionString));
-        services.AddScoped<IJobRepository, EfJobRepository>();
-        services.AddScoped<IWorkerHealthRepository, EfWorkerHealthRepository>();
-        return services;
+        builder.Services.AddDbContext<DispatchDbContext>(configure);
+        builder.Services.AddScoped<IJobRepository, EfJobRepository>();
+        builder.Services.AddScoped<IWorkerHealthRepository, EfWorkerHealthRepository>();
+        return builder;
     }
 }

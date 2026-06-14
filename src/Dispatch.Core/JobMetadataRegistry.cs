@@ -41,10 +41,11 @@ public class JobMetadataRegistry : IJobMetadataRegistry
                 schema = null;
             }
 
+            var resolveType = reg.InvokerType ?? reg.JobType;
             list.Add(new JobMetadata
             {
                 Name = attr.JobKey,
-                TypeName = reg.JobType.AssemblyQualifiedName ?? reg.JobType.FullName ?? reg.JobType.Name,
+                TypeName = resolveType.AssemblyQualifiedName ?? resolveType.FullName ?? resolveType.Name,
                 ArgsType = reg.ArgsType?.AssemblyQualifiedName,
                 ArgsSchema = schema
             });

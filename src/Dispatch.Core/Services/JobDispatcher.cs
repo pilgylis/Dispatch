@@ -15,7 +15,7 @@ public class JobDispatcher(
     IJobUserContext jobUserContext,
     IJobMetadataRegistry jobMetadataRegistry) : IJobDispatcher
 {
-    private static readonly JsonSerializerOptions _deserializeOptions = new() { PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions _deserializeOptions = JsonExtensions.ArgsDeserializerOptions;
 
     public async Task<string> DispatchAsync<TArgs>(string jobKey, TArgs args, int retriesOnFailure = 0, CancellationToken token = default)
     {

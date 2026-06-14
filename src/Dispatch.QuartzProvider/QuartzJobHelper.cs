@@ -2,7 +2,7 @@ using Dispatch.Core.Models;
 using Microsoft.Extensions.Logging;
 using Quartz;
 
-namespace Dispatch.Quartz;
+namespace Dispatch.QuartzProvider;
 
 public class QuartzJobHelper(ILogger<QuartzJobHelper> logger) : IQuartzJobHelper
 {

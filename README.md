@@ -18,7 +18,7 @@ If Hangfire works for your use case, use Hangfire. Dispatch is for when the exec
 | Area | Where to look |
 |------|---------------|
 | Core abstractions (`IJobDispatcher`, `IJobScheduleService`, `IJobRepository`, `IJobQueue`) | [Dispatch.Core](src/Dispatch.Core/) |
-| Infrastructure implementations (EF Core + PostgreSQL, Quartz.NET, and a RabbitMQ message bus adapter) | [Dispatch.EntityFramework](src/Dispatch.EntityFramework/), [Dispatch.RabbitMq](src/Dispatch.RabbitMq/), [Dispatch.Quartz](src/Dispatch.Quartz/) |
+| Infrastructure implementations (EF Core + PostgreSQL, Quartz.NET, and a RabbitMQ message bus adapter) | [Dispatch.EntityFramework](src/Dispatch.EntityFramework/), [Dispatch.RabbitMq](src/Dispatch.RabbitMq/), [Dispatch.QuartzProvider](src/Dispatch.QuartzProvider/) |
 | Runnable end-to-end demo | Three .NET processes + Angular frontend, wired via .NET Aspire |
 | Angular dashboard | Job status visibility, worker health panel, trigger dialog, schedule builder |
 

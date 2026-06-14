@@ -1,7 +1,7 @@
 using Dispatch.Core.Models;
 using Quartz;
 
-namespace Dispatch.Quartz;
+namespace Dispatch.QuartzProvider;
 
 public interface IQuartzJobHelper
 {

@@ -12,18 +12,16 @@ var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 var config = builder.Configuration;
 
-// EF Core + PostgreSQL
-var pgConn = config.GetConnectionString("asyncjobs")
-    ?? "Host=localhost;Database=asyncjobs;Username=postgres;Password=postgres";
-services.AddDispatchEF(pgConn);
-
-// RabbitMQ
-services.AddRabbitMqJobQueue(opts =>
-    opts.ConnectionString = config.GetConnectionString("rabbitmq")
-        ?? "amqp://guest:guest@localhost:5672");
-
-// Core services
-services.AddDispatchCore();
+services.AddDispatchCore(cfg =>
+{
+    cfg.AddPersistence()
+        .UseEntityFramework(opt => opt.UseNpgsql(
+            config.GetConnectionString("asyncjobs") ?? "Host=localhost;Database=asyncjobs;Username=postgres;Password=postgres",
+            o => o.MigrationsAssembly(typeof(Program).Assembly.FullName)));
+    cfg.AddMessaging()
+        .UseRabbitMq(config.GetConnectionString("rabbitmq")
+            ?? "amqp://guest:guest@localhost:5672");
+});
 services.AddDemoJobsMetadata();
 
 // API-specific job user context (replaces default NullJobUserContext)

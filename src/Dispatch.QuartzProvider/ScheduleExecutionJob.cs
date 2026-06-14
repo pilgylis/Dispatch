@@ -4,12 +4,12 @@ using Dispatch.Core.Models;
 using Microsoft.Extensions.Logging;
 using Quartz;
 
-namespace Dispatch.Quartz;
+namespace Dispatch.QuartzProvider;
 
 public class ScheduleExecutionJob(
     ILogger<ScheduleExecutionJob> logger,
     IJobDispatcher jobDispatcher,
-    IJobRepository jobRepository) : IJob
+    IJobRepository jobRepository) : Quartz.IJob
 {
     public async Task Execute(IJobExecutionContext context)
     {

@@ -1,0 +1,44 @@
+{
+  "vhosts": [{ "name": "/" }],
+  "users": [
+    {
+      "name": "dispatch",
+      "password": "dispatch",
+      "tags": ["administrator"]
+    }
+  ],
+  "permissions": [
+    {
+      "user": "dispatch",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "queues": [
+    {
+      "name": "worker",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "workersingle",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "scheduler",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "exchanges": [],
+  "bindings": []
+}

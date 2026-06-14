@@ -19,8 +19,9 @@
   </ItemGroup>
   <ItemGroup Label="Entity Framework">
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="$(GenericNetVersion)" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="$(GenericNetVersion)" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="$(GenericNetVersion)" />
-    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(GenericNetVersion)" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
   </ItemGroup>
   <ItemGroup Label="Third Party">
     <PackageVersion Include="NJsonSchema" Version="11.6.1" />

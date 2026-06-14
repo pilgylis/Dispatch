@@ -42,7 +42,7 @@ src/
 ├── Dispatch.BackgroundJobBase/  ← Base classes for RabbitMQ-backed worker processes
 ├── Dispatch.EntityFramework/    ← EF Core + PostgreSQL repositories
 ├── Dispatch.RabbitMq/           ← IJobQueue / IJobSubscriber implementations
-├── Dispatch.Quartz/             ← IJobScheduler implementation (Quartz.NET)
+├── Dispatch.QuartzProvider/             ← IJobScheduler implementation (Quartz.NET)
 ├── Dispatch.Jobs/               ← Demo job implementations
 ├── Dispatch.Api/                ← REST API (minimal API, no auth)
 ├── Dispatch.Scheduler/          ← Quartz-backed scheduler process
@@ -60,7 +60,7 @@ Dispatch.Core
     ← Dispatch.BackgroundJobBase
     ← Dispatch.EntityFramework
     ← Dispatch.RabbitMq
-    ← Dispatch.Quartz
+    ← Dispatch.QuartzProvider
     ← Dispatch.Jobs
     ← Dispatch.Api
     ← Dispatch.Scheduler

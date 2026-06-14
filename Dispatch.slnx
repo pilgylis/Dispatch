@@ -6,7 +6,7 @@
     <Project Path="src/Dispatch.Core/Dispatch.Core.csproj" />
     <Project Path="src/Dispatch.EntityFramework/Dispatch.EntityFramework.csproj" />
     <Project Path="src/Dispatch.Jobs/Dispatch.Jobs.csproj" />
-    <Project Path="src/Dispatch.Quartz/Dispatch.Quartz.csproj" />
+    <Project Path="src/Dispatch.QuartzProvider/Dispatch.QuartzProvider.csproj" />
     <Project Path="src/Dispatch.RabbitMq/Dispatch.RabbitMq.csproj" />
     <Project Path="src/Dispatch.Scheduler/Dispatch.Scheduler.csproj" />
     <Project Path="src/Dispatch.Worker/Dispatch.Worker.csproj" />

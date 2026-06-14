@@ -25,3 +25,5 @@ Release
 __azurite_db_*.*
 backend/.mono/*
 *.lscache
+
+**/.angular
